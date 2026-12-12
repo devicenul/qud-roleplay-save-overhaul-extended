@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<options>
+    <option ID="Option_nullstr_RoleplaySaveSystemOverhaul_CampfireCheckpoint"
+        DisplayText="Checkpoint when using campfires"
+        Category="Mods: Roleplay Save System Overhaul"
+        Type="Checkbox" Default="Yes" Restart="true">
+    </option>
+    <option ID="Option_nullstr_RoleplaySaveSystemOverhaul_MaxUnstarredCheckpoints"
+        DisplayText="Max unstarred checkpoints to keep (0 = unlimited)"
+        Category="Mods: Roleplay Save System Overhaul"
+        Type="Slider" Min="0" Max="50" Increment="1" Default="5">
+    </option>
+</options>

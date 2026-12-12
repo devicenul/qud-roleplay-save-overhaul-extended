@@ -1,0 +1,4 @@
+workshop.json
+bin/
+obj/
+*.user

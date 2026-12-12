@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9</LangVersion>
+    <OutputType>Library</OutputType>
+    <AssemblyName>nullstr_RoleplaySaveSystemOverhaulExtended.Verify</AssemblyName>
+    <RootNamespace>nullstr_RoleplaySaveSystemOverhaul</RootNamespace>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <NoStdLib>true</NoStdLib>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Deterministic>true</Deterministic>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+    <QudManagedDir Condition="'$(QudManagedDir)' == ''">D:\SteamLibrary\steamapps\common\Caves of Qud\CoQ_Data\Managed</QudManagedDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\mod\**\*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="$(QudManagedDir)\mscorlib.dll" Private="false" />
+    <Reference Include="$(QudManagedDir)\netstandard.dll" Private="false" />
+    <Reference Include="$(QudManagedDir)\System.dll" Private="false" />
+    <Reference Include="$(QudManagedDir)\System.Core.dll" Private="false" />
+    <Reference Include="$(QudManagedDir)\System.Data.dll" Private="false" />
+    <Reference Include="$(QudManagedDir)\System.Drawing.dll" Private="false" />
+    <Reference Include="$(QudManagedDir)\System.IO.Compression.dll" Private="false" />
+    <Reference Include="$(QudManagedDir)\System.IO.Compression.FileSystem.dll" Private="false" />
+    <Reference Include="$(QudManagedDir)\System.Net.Http.dll" Private="false" />
+    <Reference Include="$(QudManagedDir)\System.Numerics.dll" Private="false" />
+    <Reference Include="$(QudManagedDir)\System.Runtime.Serialization.dll" Private="false" />
+    <Reference Include="$(QudManagedDir)\System.Xml.dll" Private="false" />
+    <Reference Include="$(QudManagedDir)\System.Xml.Linq.dll" Private="false" />
+    <Reference Include="$(QudManagedDir)\Assembly-CSharp.dll" Private="false" />
+    <Reference Include="$(QudManagedDir)\0Harmony.dll" Private="false" />
+    <Reference Include="$(QudManagedDir)\Newtonsoft.Json.dll" Private="false" />
+    <Reference Include="$(QudManagedDir)\UniTask.dll" Private="false" />
+    <Reference Include="$(QudManagedDir)\UniTask.TextMeshPro.dll" Private="false" />
+    <Reference Include="$(QudManagedDir)\Unity.TextMeshPro.dll" Private="false" />
+    <Reference Include="$(QudManagedDir)\Unity.InputSystem.dll" Private="false" />
+    <Reference Include="$(QudManagedDir)\UnityEngine.dll" Private="false" />
+    <Reference Include="$(QudManagedDir)\UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="$(QudManagedDir)\UnityEngine.IMGUIModule.dll" Private="false" />
+    <Reference Include="$(QudManagedDir)\UnityEngine.InputLegacyModule.dll" Private="false" />
+    <Reference Include="$(QudManagedDir)\UnityEngine.JSONSerializeModule.dll" Private="false" />
+    <Reference Include="$(QudManagedDir)\UnityEngine.TextRenderingModule.dll" Private="false" />
+    <Reference Include="$(QudManagedDir)\UnityEngine.UI.dll" Private="false" />
+    <Reference Include="$(QudManagedDir)\UnityEngine.UIModule.dll" Private="false" />
+  </ItemGroup>
+</Project>

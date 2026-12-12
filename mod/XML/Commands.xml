@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<commands>
+    <!-- Use Menus Category and Layer so the command stays active under Menu navcategory -->
+    <command ID="nullstr_RoleplaySaveSystemOverhaul_SavesList" DisplayText="Display saves list" Category="Menus" Layer="Menus" Auto="DownPass">
+        <keyboardBind Key="l"/>
+    </command>
+</commands>

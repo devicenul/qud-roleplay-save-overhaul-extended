@@ -1,0 +1,27 @@
+[b]Roleplay Save System Overhaul (Extended, forked from zbrek)[/b] by [b]nullstr[/b] — an extended fork of zbrek's [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3785776106]Roleplay Save System Overhaul[/url] that adds checkpoint pruning, starring, custom naming, and an in-game management menu.
+
+If you've ever had a long Roleplay run quietly blow past Caves of Qud's ~1 GB Steam Cloud limit because checkpoints pile up forever, this fixes that.
+
+[h1]What's New[/h1]
+[list]
+[*][b]Auto-Pruning Limit:[/b] New option under [i]Options → Mods: Roleplay Save System Overhaul[/i] to keep only the last [b]N[/b] unstarred checkpoints (range: 0–50, default: 5; set to 0 for unlimited).
+[*][b]Star Checkpoints:[/b] Pin important save points so they stay protected indefinitely and don't count toward your auto-prune limit.
+[*][b]Name Checkpoints:[/b] Give any save point a custom label (e.g., "Before Bethesda Susa") from the saves list—or pass a name directly with the [code]checkpoint:My Label[/code] wish.
+[*][b]In-Game Save Management:[/b] Open the checkpoint list from the Load Game screen by highlighting a character and pressing [b]l[/b] (or clicking [b]save list[/b]), or open it mid-run anytime with the [code]checkpoints[/code] wish. Selecting a checkpoint opens a menu to [b]Load[/b] (Load Game screen only), [b]Star/Unstar[/b], [b]Rename[/b], or [b]Delete[/b] it, plus a bulk [b]Prune unstarred saves to limit[/b] action. Deletions happen while the game is running so Steam Auto-Cloud clears the old files on exit.
+[*][b]Hotkey & Menu Fixes:[/b] Fixed the [b]l[/b] ("Display saves list") hotkey and [b]save list[/b] button on the Load Game screen (active [code]Menus[/code] command layer, screen-level command handler, and modern popup flow).
+[*][b]Existing Features Preserved:[/b] Keeps automatic checkpoint snapshots, the [code]checkpoint[/code] wish command, and the [i]Checkpoint when using campfires[/i] toggle.
+[/list]
+
+[h1]Upgrading from the Original Mod (or v2.0.x)[/h1]
+[list]
+[*][b]Disable the original mod[/b] (Workshop ID 3785776106) and remove/disable any older [code]RoleplaySaveSystemOverhaulExtended[/code] local copy before enabling this mod so duplicate Harmony patches don't fire on the same save.
+[*][b]Backward-compatible checkpoints:[/b] New checkpoints use the [code]nullstr_RoleplaySaveSystemOverhaul_<Turn>[/code] prefix and [code]nullstr_RoleplaySaveSystemOverhaul_meta.json[/code], while legacy [code]zbrek_RoleplaySaveSystemOverhaul_<Turn>[/code] backups stay listed, loadable, star/rename/deletable, and included in pruning. Any existing [code]zbrek_RoleplaySaveSystemOverhaul_meta.json[/code] is automatically migrated into the new sidecar on first load.
+[*][b]Option IDs changed in v2.1.0:[/b] Because option IDs were updated to [code]Option_nullstr_RoleplaySaveSystemOverhaul_*[/code], your mod settings reset to defaults (5 unstarred checkpoints, campfire checkpoint enabled).
+[/list]
+
+[h1]Attribution & Source[/h1]
+Forked from [b]Roleplay Save System Overhaul (v1.0.0)[/b] by [b]zbrek[/b] (Steam: [b]lulpes[/b]), who kindly made the source open to copy and modify.
+[list]
+[*]Original Steam Workshop Mod: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3785776106]Roleplay Save System Overhaul[/url]
+[*]Upstream GitHub Repository: [url=https://github.com/zbrek0000/zbrek_cavesofqud_mods]zbrek_cavesofqud_mods[/url]
+[/list]
