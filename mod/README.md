@@ -43,6 +43,7 @@ Under **Options → Mods: Roleplay Save System Overhaul**:
 
 ## Attribution & License
 
+- **This Mod on Steam Workshop:** https://steamcommunity.com/sharedfiles/filedetails/?id=3856279079
 - **Fork Repository (nullstr):** https://github.com/devicenul/qud-roleplay-save-overhaul-extended
 - **Original Author:** zbrek (Steam: `lulpes`)
 - **Original Steam Workshop Item:** https://steamcommunity.com/sharedfiles/filedetails/?id=3785776106 (v1.0.0)

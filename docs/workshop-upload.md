@@ -2,6 +2,8 @@
 
 Follow these steps to publish or update **Roleplay Save System Overhaul (Extended, forked from zbrek)** (`nullstr_RoleplaySaveSystemOverhaulExtended`) on Steam Workshop.
 
+> **Published item:** https://steamcommunity.com/sharedfiles/filedetails/?id=3856279079 (Workshop ID `3856279079`, Public). For updates, the gitignored `workshop.json` backup at the repo root is restored into the local `Mods\` copy by `scripts\deploy-local.ps1`, so the uploader updates this item instead of creating a new one. Unsubscribe from the Workshop copy while testing the local copy.
+
 ## 1. Local Deploy & Smoke Check
 1. Mirror `mod/` to your local Caves of Qud `Mods` directory:
    ```powershell

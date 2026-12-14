@@ -6,6 +6,8 @@
 
 Maintained by **nullstr**. Extended fork of zbrek's [Roleplay Save System Overhaul](https://steamcommunity.com/sharedfiles/filedetails/?id=3785776106) (`zbrek0000/zbrek_cavesofqud_mods`) for Caves of Qud, adding checkpoint auto-pruning, starring, custom naming, an in-game action menu, the `checkpoints` wish, and hotkey/UI fixes.
 
+**[Subscribe on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3856279079)** (Workshop ID `3856279079`)
+
 ## Screenshots
 
 ![Saves list popup showing starred and unstarred checkpoints plus manual prune](docs/screenshots/saves-list.jpg)
