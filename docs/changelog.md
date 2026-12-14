@@ -5,6 +5,7 @@
 - New checkpoints use the `nullstr_RoleplaySaveSystemOverhaul_<Turn>` file prefix and `nullstr_RoleplaySaveSystemOverhaul_meta.json` metadata sidecar.
 - Preserved full legacy compatibility: existing `zbrek_RoleplaySaveSystemOverhaul_<Turn>` checkpoints remain listed, loadable, star/rename/deletable, and counted in pruning; `zbrek_RoleplaySaveSystemOverhaul_meta.json` is automatically merged into `nullstr_RoleplaySaveSystemOverhaul_meta.json` on first load (new entries win on conflict) and removed.
 - **Note on upgrading:** Option IDs changed (`Option_nullstr_RoleplaySaveSystemOverhaul_*`), so custom mod settings reset to defaults (`Max unstarred checkpoints = 5`, `Checkpoint when using campfires = Yes`). Local deploy now targets `Mods\nullstr_RoleplaySaveSystemOverhaulExtended` and warns if the old `Mods\RoleplaySaveSystemOverhaulExtended` folder is still present.
+- New original icon (replaces upstream preview art).
 
 ## v2.0.1 — Saves List Hotkey, Button, & In-Game `checkpoints` Wish
 - Fixed `XML/Commands.xml` so `zbrek_RoleplaySaveSystemOverhaul_SavesList` (`l` / "Display saves list") uses `Category="Menus"` and `Layer="Menus"`, keeping it active on the Load Game (`SaveManagement`) screen.

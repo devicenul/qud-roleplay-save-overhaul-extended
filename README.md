@@ -1,6 +1,18 @@
+<p align="center">
+  <img src="docs/icon/icon-512.png" alt="Roleplay Save System Overhaul (Extended) icon" width="192">
+</p>
+
 # Roleplay Save System Overhaul (Extended, forked from zbrek) — Development Repo
 
 Maintained by **nullstr**. Extended fork of zbrek's [Roleplay Save System Overhaul](https://steamcommunity.com/sharedfiles/filedetails/?id=3785776106) (`zbrek0000/zbrek_cavesofqud_mods`) for Caves of Qud, adding checkpoint auto-pruning, starring, custom naming, an in-game action menu, the `checkpoints` wish, and hotkey/UI fixes.
+
+## Screenshots
+
+![Saves list popup showing starred and unstarred checkpoints plus manual prune](docs/screenshots/saves-list.jpg)
+*Saves list showing unstarred checkpoints, a starred & custom-named checkpoint (`Save This One`), and the `Prune unstarred saves to limit (5)` entry.*
+
+![Options menu showing campfire checkpoint toggle and max unstarred checkpoints slider](docs/screenshots/options.png)
+*Options under **Mods: Roleplay Save System Overhaul**: campfire checkpoint toggle and the unstarred retention limit slider (0–50, default 5).*
 
 ## Why `mod/` is Separate
 
@@ -11,9 +23,9 @@ Caves of Qud compiles all `.cs` files and loads all XML/assets found inside a mo
 ## Repository Layout
 
 - [`mod/`](mod/) — Shippable mod payload (`manifest.json`, `README.md`, `preview.png`, `LICENSE`, `XML/`, `wish/`, `save_system/`, `campfire/`).
-- [`docs/`](docs/) — Workshop description ([`docs/workshop-description.bbcode`](docs/workshop-description.bbcode)), [`docs/changelog.md`](docs/changelog.md), and dev notes (`docs/dev/`).
+- [`docs/`](docs/) — Workshop description ([`docs/workshop-description.bbcode`](docs/workshop-description.bbcode)), [`docs/changelog.md`](docs/changelog.md), [`docs/workshop-upload.md`](docs/workshop-upload.md), screenshots (`docs/screenshots/`), 512×512 Workshop/README icon ([`docs/icon/icon-512.png`](docs/icon/icon-512.png)), and dev notes (`docs/dev/`).
 - [`scripts/deploy-local.ps1`](scripts/deploy-local.ps1) — Windows PowerShell 5.1 script to mirror `mod/` to `%USERPROFILE%\AppData\LocalLow\Freehold Games\CavesOfQud\Mods\nullstr_RoleplaySaveSystemOverhaulExtended` while preserving any existing `workshop.json` (and warning if an older `Mods\RoleplaySaveSystemOverhaulExtended` folder is still present).
-- `tools/` — Local compile-verification `.csproj` harness (references game DLLs; never deployed).
+- `tools/` — Local compile-verification `.csproj` harness (`tools/verify/`) and icon generator script (`tools/icon/`); never deployed.
 
 ## Local Deployment
 
@@ -33,8 +45,10 @@ Deploy to your local Caves of Qud `Mods` directory:
 
 ## Publishing Checklist
 
+See [`docs/workshop-upload.md`](docs/workshop-upload.md) for the full Steam Workshop checklist. In summary:
+
 1. Deploy locally with `.\scripts\deploy-local.ps1` and launch Caves of Qud.
 2. Verify no compile or runtime errors appear in `%USERPROFILE%\AppData\LocalLow\Freehold Games\CavesOfQud\Player.log`.
 3. Upload as **Hidden** via the in-game Modding Toolkit / Steam Workshop Uploader (`Create Workshop Id for Mod...` if first upload; `workshop.json` is kept in the local `Mods\` folder and preserved by `deploy-local.ps1`).
 4. Disable the local `Mods\` copy, subscribe to the hidden Workshop item, and verify it loads cleanly (never enable both the local `Mods\` copy and the subscribed Workshop copy at the same time).
-5. Paste [`docs/workshop-description.bbcode`](docs/workshop-description.bbcode) and [`docs/changelog.md`](docs/changelog.md) on Steam, then set Workshop visibility to **Public**.
+5. Upload `docs/screenshots/saves-list.jpg` and `docs/screenshots/options.png` via **Add/edit images & videos**, paste [`docs/workshop-description.bbcode`](docs/workshop-description.bbcode) and [`docs/changelog.md`](docs/changelog.md) on Steam, then set Workshop visibility to **Public**.
