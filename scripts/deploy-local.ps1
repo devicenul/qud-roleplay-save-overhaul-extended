@@ -73,6 +73,19 @@ if ($rc -ge 8) {
     throw "robocopy failed with exit code $rc"
 }
 
+# Restore the Workshop binding (gitignored backup at repo root) if the destination lacks one,
+# so the Steam Workshop Uploader updates the existing item instead of creating a new one.
+$workshopBackup = Join-Path $repoRoot 'workshop.json'
+$workshopDest = Join-Path $fullDest 'workshop.json'
+if ((Test-Path -LiteralPath $workshopBackup -PathType Leaf) -and -not (Test-Path -LiteralPath $workshopDest -PathType Leaf)) {
+    if ($isDryRun) {
+        Write-Host "[DryRun] Would restore workshop.json from '$workshopBackup'"
+    } else {
+        Copy-Item -LiteralPath $workshopBackup -Destination $workshopDest
+        Write-Host "Restored workshop.json from '$workshopBackup'"
+    }
+}
+
 $global:LASTEXITCODE = 0
 if ($isDryRun) {
     Write-Host "[DryRun] Completed without modifying files (robocopy exit code: $rc)."
