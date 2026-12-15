@@ -587,6 +587,14 @@ namespace nullstr_RoleplaySaveSystemOverhaul.HarmonyPatches
         {
             try
             {
+                if (instance == null
+                    || instance.navigationContext == null
+                    || instance.navigationContext.disabled
+                    || !instance.navigationContext.IsActive())
+                {
+                    return;
+                }
+
                 string dir = ResolveSelectedSaveDirectory(instance);
                 UnityEngine.Debug.Log(
                     "[nullstr_RoleplaySaveSystemOverhaul] "
@@ -644,6 +652,183 @@ namespace nullstr_RoleplaySaveSystemOverhaul.HarmonyPatches
             }
 
             return null;
+        }
+    }
+
+    internal static class SaveManagementLayerManager
+    {
+        public const string SaveManagementLayerId = "nullstr_RoleplaySaveSystemOverhaul_SaveManagement";
+
+        public static bool ShouldEnableLayer()
+        {
+            GameManager gameManager = GameManager.Instance;
+            if (gameManager == null)
+            {
+                return false;
+            }
+
+            string currentView = gameManager.CurrentGameView;
+            if (!string.Equals(currentView, "ModernSaveManagement", StringComparison.Ordinal)
+                && !string.Equals(currentView, "SaveManagement", StringComparison.Ordinal))
+            {
+                return false;
+            }
+
+            string navCategory = gameManager.currentNavCategory;
+            if (!string.IsNullOrEmpty(navCategory)
+                && !string.Equals(navCategory, "Menu", StringComparison.Ordinal))
+            {
+                return false;
+            }
+
+            SaveManagement instance = SingletonWindowBase<SaveManagement>.instance;
+            if (instance == null || instance.gameObject == null || !instance.gameObject.activeInHierarchy)
+            {
+                return false;
+            }
+
+            if (instance.navigationContext == null
+                || instance.navigationContext.disabled
+                || !instance.navigationContext.IsActive())
+            {
+                return false;
+            }
+
+            return true;
+        }
+
+        public static void SyncLayer(string reason)
+        {
+            try
+            {
+                if (!GameManager.IsOnUIContext())
+                {
+                    return;
+                }
+
+                if (CommandBindingManager.CommandBindingLayers == null
+                    || !CommandBindingManager.CommandBindingLayers.TryGetValue(SaveManagementLayerId, out CommandBindingLayer layer)
+                    || layer == null)
+                {
+                    return;
+                }
+
+                bool shouldEnable = ShouldEnableLayer();
+                if (shouldEnable)
+                {
+                    if (!layer.enabled)
+                    {
+                        ControlManager.EnableLayer(layer);
+                        UnityEngine.Debug.Log(
+                            "[nullstr_RoleplaySaveSystemOverhaul] Enabled layer "
+                            + SaveManagementLayerId
+                            + " (" + reason + ").");
+                    }
+                    if (ControlManager.EnabledLayers != null && !ControlManager.EnabledLayers.Contains(SaveManagementLayerId))
+                    {
+                        ControlManager.EnabledLayers.Add(SaveManagementLayerId);
+                    }
+                }
+                else
+                {
+                    if (layer.enabled)
+                    {
+                        ControlManager.DisableLayer(layer);
+                        UnityEngine.Debug.Log(
+                            "[nullstr_RoleplaySaveSystemOverhaul] Disabled layer "
+                            + SaveManagementLayerId
+                            + " (" + reason + ").");
+                    }
+                    if (ControlManager.EnabledLayers != null)
+                    {
+                        ControlManager.EnabledLayers.Remove(SaveManagementLayerId);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                CheckpointStore.LogError("Error in SaveManagementLayerManager.SyncLayer (" + reason + ")", ex);
+            }
+        }
+    }
+
+    [HarmonyPatch(typeof(SaveManagement), "EnableNavContext")]
+    internal class SaveManagementEnableLayerPatch
+    {
+        private static void Postfix()
+        {
+            try
+            {
+                SaveManagementLayerManager.SyncLayer("SaveManagement.EnableNavContext");
+            }
+            catch (Exception ex)
+            {
+                CheckpointStore.LogError("Error in SaveManagementEnableLayerPatch.Postfix", ex);
+            }
+        }
+    }
+
+    [HarmonyPatch(typeof(SaveManagement), "DisableNavContext")]
+    internal class SaveManagementDisableLayerPatch
+    {
+        private static void Postfix()
+        {
+            try
+            {
+                SaveManagementLayerManager.SyncLayer("SaveManagement.DisableNavContext");
+            }
+            catch (Exception ex)
+            {
+                CheckpointStore.LogError("Error in SaveManagementDisableLayerPatch.Postfix", ex);
+            }
+        }
+    }
+
+    [HarmonyPatch(typeof(SaveManagement), "Hide")]
+    internal class SaveManagementHideLayerPatch
+    {
+        private static void Postfix()
+        {
+            try
+            {
+                SaveManagementLayerManager.SyncLayer("SaveManagement.Hide");
+            }
+            catch (Exception ex)
+            {
+                CheckpointStore.LogError("Error in SaveManagementHideLayerPatch.Postfix", ex);
+            }
+        }
+    }
+
+    [HarmonyPatch(typeof(SaveManagement), "Update")]
+    internal class SaveManagementUpdateLayerPatch
+    {
+        private static void Postfix()
+        {
+            try
+            {
+                SaveManagementLayerManager.SyncLayer("SaveManagement.Update");
+            }
+            catch (Exception ex)
+            {
+                CheckpointStore.LogError("Error in SaveManagementUpdateLayerPatch.Postfix", ex);
+            }
+        }
+    }
+
+    [HarmonyPatch(typeof(GameManager), "SetActiveLayersForNavCategory")]
+    internal class GameManagerSetActiveLayersLayerPatch
+    {
+        private static void Postfix(string navCategory)
+        {
+            try
+            {
+                SaveManagementLayerManager.SyncLayer("GameManager.SetActiveLayersForNavCategory:" + (navCategory ?? "<null>"));
+            }
+            catch (Exception ex)
+            {
+                CheckpointStore.LogError("Error in GameManagerSetActiveLayersLayerPatch.Postfix", ex);
+            }
         }
     }
 }

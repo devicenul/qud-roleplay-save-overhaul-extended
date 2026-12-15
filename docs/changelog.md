@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.1.1 — Scoped Saves List Hotkey & Controller Support
+- Fixed `nullstr_RoleplaySaveSystemOverhaul_SavesList` (`l` / "Display saves list") reserving `l` across all screens using the `Menus` layer (Options, Inventory, Trade `CmdVendorLook`, Keybinds, Popups, `hjkl` UI navigation, and hotkey spread allocation).
+- Moved the command to a dedicated `nullstr_RoleplaySaveSystemOverhaul_SaveManagement` layer enabled only while `SaveManagement` (Continue / Load Game) is active and focused, automatically disabling on `DisableNavContext`, `Hide`, popup suspension, and any `GameManager.SetActiveLayersForNavCategory` transition.
+- Added `hjkl` keybind-set support (`;` when `KeybindSet` is `hjkl`, keeping `l` free for `UI:Navigate/right`) and a default gamepad binding (`buttonNorth`, e.g. Y / Triangle).
+
 ## v2.1.0 — Rebrand to nullstr & Legacy Checkpoint Compatibility
 - Rebranded fork identity to **nullstr**: manifest ID `nullstr_RoleplaySaveSystemOverhaulExtended`, title `Roleplay Save System Overhaul (Extended, forked from zbrek)`, author `nullstr`, namespaces `nullstr_RoleplaySaveSystemOverhaul` (+ `.HarmonyPatches`), log tag `[nullstr_RoleplaySaveSystemOverhaul]`, command ID `nullstr_RoleplaySaveSystemOverhaul_SavesList`, and option IDs `Option_nullstr_RoleplaySaveSystemOverhaul_*`.
 - New checkpoints use the `nullstr_RoleplaySaveSystemOverhaul_<Turn>` file prefix and `nullstr_RoleplaySaveSystemOverhaul_meta.json` metadata sidecar.

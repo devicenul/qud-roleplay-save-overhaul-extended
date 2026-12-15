@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <commands>
-    <!-- Use Menus Category and Layer so the command stays active under Menu navcategory -->
-    <command ID="nullstr_RoleplaySaveSystemOverhaul_SavesList" DisplayText="Display saves list" Category="Menus" Layer="Menus" Auto="DownPass">
-        <keyboardBind Key="l"/>
+    <!-- Dedicated layer enabled only while SaveManagement is active so 'l' stays free everywhere else -->
+    <command ID="nullstr_RoleplaySaveSystemOverhaul_SavesList" DisplayText="Display saves list" Category="Menus" Layer="nullstr_RoleplaySaveSystemOverhaul_SaveManagement" Auto="DownPass">
+        <keyboardBind Key="l" Set="default"/>
+        <keyboardBind Key="semicolon" Set="hjkl"/>
+        <gamepadBind Button="buttonNorth"/>
     </command>
 </commands>

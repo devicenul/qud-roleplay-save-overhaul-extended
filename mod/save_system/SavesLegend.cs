@@ -18,14 +18,26 @@ namespace nullstr_RoleplaySaveSystemOverhaul.HarmonyPatches
     {
         private static void Postfix(SaveManagement __instance)
         {
-            __instance.hotkeyBar.GetNavigationContext().disabled = true;
-            __instance.hotkeyBar.BeforeShow(null, new List<MenuOption>
+            try
             {
-                new MenuOption { InputCommand = "NavigationXYAxis", Description = "navigate" },
-                new MenuOption { KeyDescription = ControlManager.getCommandInputDescription("Accept"), Description = "select" },
-                new MenuOption { InputCommand = "CmdDelete", Description = "delete" },
-                new MenuOption { InputCommand = "nullstr_RoleplaySaveSystemOverhaul_SavesList", Description = "saves list" }
-            });
+                if (__instance == null || __instance.hotkeyBar == null)
+                {
+                    return;
+                }
+
+                __instance.hotkeyBar.GetNavigationContext().disabled = true;
+                __instance.hotkeyBar.BeforeShow(null, new List<MenuOption>
+                {
+                    new MenuOption { InputCommand = "NavigationXYAxis", Description = "navigate" },
+                    new MenuOption { KeyDescription = ControlManager.getCommandInputDescription("Accept"), Description = "select" },
+                    new MenuOption { InputCommand = "CmdDelete", Description = "delete" },
+                    new MenuOption { InputCommand = "nullstr_RoleplaySaveSystemOverhaul_SavesList", Description = "saves list" }
+                });
+            }
+            catch (System.Exception ex)
+            {
+                CheckpointStore.LogError("Error in SaveManagementAddKeyLegend.Postfix", ex);
+            }
         }
     }
 }

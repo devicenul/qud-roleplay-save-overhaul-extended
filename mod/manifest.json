@@ -2,7 +2,7 @@
     "id": "nullstr_RoleplaySaveSystemOverhaulExtended",
     "title": "Roleplay Save System Overhaul (Extended, forked from zbrek)",
     "description": "Extended fork of Roleplay Save System Overhaul by zbrek (Steam: lulpes). Adds configurable auto-pruning of unstarred checkpoints, checkpoint starring, custom checkpoint naming, an in-game checkpoint action menu, and a hotkey fix. Upstream GitHub: https://github.com/zbrek0000/zbrek_cavesofqud_mods (base commit 7161516377761e11151cc0f0e4f45a920506fb14), original Steam Workshop ID: 3785776106.",
-    "version": "2.1.0",
+    "version": "2.1.1",
     "author": "nullstr",
     "tags": "Script,Harmony",
     "PreviewImage": "preview.png",
