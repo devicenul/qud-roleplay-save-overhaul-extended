@@ -1,17 +1,14 @@
 # Task Spec: Fork & Enhance "Roleplay Save System Overhaul" → "Roleplay Save System Overhaul (Extended)"
 
-(Verbatim requirements from the user; coordinator notes marked **[NOTE]**.)
-
 ## Paths
 - Upstream repo: https://github.com/zbrek0000/zbrek_cavesofqud_mods (author zbrek, Steam `lulpes`)
 - Original Workshop item: https://steamcommunity.com/sharedfiles/filedetails/?id=3785776106
-- Local installed original (READ-ONLY, never edit): `D:\SteamLibrary\steamapps\workshop\content\333640\3785776106`
-  - **[NOTE]** Sandboxed shell cannot read D:\ — use the `read_file` tool, or `run_command` with BypassSandbox for copying.
-- Game install: `D:\SteamLibrary\steamapps\common\Caves of Qud` — inspect `CoQ_Data\Managed\Assembly-CSharp.dll` and `CoQ_Data\StreamingAssets\Base\Options.xml`.
+- Local installed original (READ-ONLY, never edit): `<Steam library>\steamapps\workshop\content\333640\3785776106`
+- Game install: `<Steam library>\steamapps\common\Caves of Qud` — inspect `CoQ_Data\Managed\Assembly-CSharp.dll` and `CoQ_Data\StreamingAssets\Base\Options.xml`.
 - Local test deploy dir: `%USERPROFILE%\AppData\LocalLow\Freehold Games\CavesOfQud\Mods\RoleplaySaveSystemOverhaulExtended`
 - Game log: `%USERPROFILE%\AppData\LocalLow\Freehold Games\CavesOfQud\Player.log`
 
-## Repo layout (workspace = `e:\Workspaces\Projects\qud_roleplay_overhaul`, standalone git repo)
+## Repo layout (the repo root, standalone git repo)
 - `mod/` contains ONLY shippable files: `manifest.json`, `README.md`, `preview.png`, `XML/`, `wish/`, `save_system/`, `campfire/` (also a `LICENSE`/permission note file is OK if needed for compliance).
 - Outside mod/: `docs/`, `scripts/deploy-local.ps1`, `.gitignore`, any `.csproj` for compile verification, notes.
 - `.gitignore` must include `workshop.json` (and build outputs bin/ obj/). NEVER copy upstream `workshop.json`.
@@ -22,13 +19,13 @@
 - Carry over upstream LICENSE if any (or upstream README permission note if unlicensed).
 
 ## Functional requirements
-1. manifest: id `RoleplaySaveSystemOverhaulExtended`, title `Roleplay Save System Overhaul (Extended)`, version `2.0.0`. KEEP checkpoint filename prefix `zbrek_RoleplaySaveSystemOverhaul_<Turn>` for backward compatibility. (**[NOTE]** Keep option IDs / command IDs from original where sensible so existing settings carry over, e.g. `Option_zbrek_RoleplaySaveSystemOverhaul_CampfireCheckpoint`; the manifest `Directories` Options condition must reference the real option ID.)
+1. manifest: id `RoleplaySaveSystemOverhaulExtended`, title `Roleplay Save System Overhaul (Extended)`, version `2.0.0`. KEEP checkpoint filename prefix `zbrek_RoleplaySaveSystemOverhaul_<Turn>` for backward compatibility. Keep option IDs / command IDs from original where sensible so existing settings carry over (e.g. `Option_zbrek_RoleplaySaveSystemOverhaul_CampfireCheckpoint`); the manifest `Directories` Options condition must reference the real option ID.
 2. Saves list UI (`SavesUI.cs`, `SavesLegend.cs`):
    - Fix inverted check in `SaveManagementCommandHandlers` (`!Directory.EnumerateFiles(...).Any()` → bind when backups DO exist).
    - Selecting a checkpoint opens an action menu: Load save / Star|Unstar save / Rename save (text prompt; empty clears) / Delete save (confirm; delete `.sav.gz`, `.sav`, `.sav.gz.bak`, `.json` for that turn; remove metadata; refresh list) / Back.
    - Bulk action in the list: `Prune unstarred saves to limit (N)` — confirm, delete excess unstarred, refresh.
 3. Options.xml: keep `Checkpoint when using campfires` checkbox; add slider `Max unstarred checkpoints to keep (0 = unlimited)` range 0–50, default 5 (verify slider attribute names against Base Options.xml). In `CopyOnSaveGame.cs` Postfix on `XRLGame.SaveGame`, after writing the checkpoint: if N>0, enumerate checkpoints in the current save dir, exclude starred, sort newest-first, delete files beyond newest N, prune stale metadata. MUST be wrapped so no exception can escape into `XRLGame.SaveGame`.
-4. Star: sidecar `zbrek_RoleplaySaveSystemOverhaul_meta.json` per character save folder, keyed by turn: `{ "starred": bool, "name": string }`. Starred excluded from N in both auto and manual prune. Star badge in list (e.g. `{{Y|*}}`; verify glyph rendering — prefer ASCII-safe if unsure). **[NOTE]** Sidecar must NOT match the glob `zbrek_RoleplaySaveSystemOverhaul_*.json` treatment as a save — the list/prune enumeration must skip it explicitly (it does match that glob!).
+4. Star: sidecar `zbrek_RoleplaySaveSystemOverhaul_meta.json` per character save folder, keyed by turn: `{ "starred": bool, "name": string }`. Starred excluded from N in both auto and manual prune. Star badge in list (e.g. `{{Y|*}}`; verify glyph rendering — prefer ASCII-safe if unsure). The sidecar matches the `zbrek_RoleplaySaveSystemOverhaul_*.json` glob, so list/prune enumeration must skip it explicitly rather than treating it as a save.
 5. Name: set/edit/clear name via string input popup; show name prominently in list with Location, Turn, Save Time. Bonus: `checkpoint:My Label` wish while bare `checkpoint` still works.
 
 Deletions happen while game runs (Steam Auto-Cloud propagates on exit).
@@ -38,7 +35,6 @@ Deletions happen while game runs (Steam Auto-Cloud propagates on exit).
 
 ## Publishing assets (docs/)
 - `docs/workshop-description.bbcode` and `docs/changelog.md` — content below; adjust option labels / wish syntax to match implementation.
-  **[NOTE]** The user's pasted bbcode has markdown-mangled links like `[url=[https://x](https://x)]` — fix to `[url=https://x]`.
 
 ```bbcode
 An extended fork of zbrek's [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3785776106]Roleplay Save System Overhaul[/url] that adds checkpoint pruning, starring, custom naming, and an in-game management menu.
@@ -81,5 +77,5 @@ v2.0.0 — Initial Extended Fork Release
 
 `mod/README.md` must match features + attribution and document: disable original 3785776106 while using this fork; once published, don't enable both local `Mods\` copy and subscribed Workshop copy.
 
-## Final deliverable (coordinator writes)
+## Final deliverable
 Summary of files + test & publishing checklist (Player.log check → hidden upload via Modding Toolkit → Steam Workshop Uploader "Create Workshop Id for Mod..." → verify subscription → set Public).

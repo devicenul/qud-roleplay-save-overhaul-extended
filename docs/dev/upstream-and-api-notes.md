@@ -2,10 +2,9 @@
 
 ## 1. Upstream Repository & Installed Workshop Copy
 
-### Upstream Clone Status
+### Upstream Sources
 - Target repository: `https://github.com/zbrek0000/zbrek_cavesofqud_mods`
-- **Status:** `git clone` timed out after 60s waiting for user approval on the unsandboxed network command, so the GitHub `HEAD` commit SHA, latest commit touching the mod subfolder, GitHub root `LICENSE`, and a repo-vs-Workshop diff could **not** be retrieved automatically.
-- **Fallback used:** Scaffolded directly from the locally installed Steam Workshop copy at `D:\SteamLibrary\steamapps\workshop\content\333640\3785776106` (read-only).
+- Local installed Steam Workshop copy (read-only): `<Steam library>\steamapps\workshop\content\333640\3785776106`
 
 ### Installed Workshop Copy (`3785776106`)
 - **Author:** `zbrek` (Steam: `lulpes`)
@@ -30,10 +29,9 @@
 
 ---
 
-## 2. Workspace Scaffold Status
+## 2. Repo Scaffold
 
-- Initialized git repository in `e:\Workspaces\Projects\qud_roleplay_overhaul` (`git init`, no remote, no commit/push).
-- Created `.gitignore` containing: `workshop.json`, `bin/`, `obj/`, `*.user`.
+- Created `.gitignore` at the repo root containing: `workshop.json`, `bin/`, `obj/`, `*.user`.
 - Created `mod/` and copied `manifest.json`, `README.md`, `preview.png`, `XML/`, `wish/`, `save_system/`, `campfire/` from the Workshop copy (excluding `workshop.json` and `preview.aseprite`).
 - Created `LICENSE` (repo root) and `mod/LICENSE` with the upstream permission note from `README.md`.
 
@@ -41,7 +39,7 @@
 
 ## 3. Verified Caves of Qud API Signatures
 
-Inspected directly from `D:\SteamLibrary\steamapps\common\Caves of Qud\CoQ_Data\Managed\Assembly-CSharp.dll` (and companion DLLs in `CoQ_Data\Managed\`).
+Inspected directly from `<Steam library>\steamapps\common\Caves of Qud\CoQ_Data\Managed\Assembly-CSharp.dll` (and companion DLLs in `CoQ_Data\Managed\`).
 
 ### `XRL.UI.Options` & `XRL.UI.GameOption`
 > **Important:** There is **no** `GetOptionInt` method on `XRL.UI.Options`. Read Slider values via `Options.GetOption(id, "5")` and parse with `int.TryParse`.
@@ -405,7 +403,7 @@ Verified usage pattern in `Assembly-CSharp.dll` (e.g. `ChavvahSystem.ChavvahPoss
 
 ## 4. `StreamingAssets\Base\Options.xml` Format
 
-Verified from `D:\SteamLibrary\steamapps\common\Caves of Qud\CoQ_Data\StreamingAssets\Base\Options.xml`:
+Verified from `<Steam library>\steamapps\common\Caves of Qud\CoQ_Data\StreamingAssets\Base\Options.xml`:
 
 - **Checkbox example (line 4 & line 159):**
   ```xml
@@ -420,7 +418,7 @@ Verified from `D:\SteamLibrary\steamapps\common\Caves of Qud\CoQ_Data\StreamingA
 - Exact Slider attributes: `ID`, `DisplayText`, `Category`, `Type="Slider"`, `Min`, `Max`, `Increment`, `Default` (all integers as XML string attributes, matching `GameOption.Min`, `GameOption.Max`, `GameOption.Increment`, `GameOption.Default`).
 
 
-## Upstream verification (coordinator, 2026-12-11)
+## Upstream verification (2026-12-11)
 - Cloned https://github.com/zbrek0000/zbrek_cavesofqud_mods
 - Repo HEAD: `76bd0b40c7887337b77d4f282fa182a36f5796aa` (2026-09-19, "choose your pod 1.0.0")
 - **Base commit for this fork** (only commit touching `Roleplay Save System Overhaul/`): `7161516377761e11151cc0f0e4f45a920506fb14` (2026-08-24, "roleplay save system overhaul 1.0.0"). No newer upstream commits to the mod.

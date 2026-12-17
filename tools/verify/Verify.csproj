@@ -12,7 +12,8 @@
     <Deterministic>true</Deterministic>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
-    <QudManagedDir Condition="'$(QudManagedDir)' == ''">D:\SteamLibrary\steamapps\common\Caves of Qud\CoQ_Data\Managed</QudManagedDir>
+    <!-- Override with -p:QudManagedDir="<path-to-CoQ_Data\Managed>" if Caves of Qud is installed elsewhere. -->
+    <QudManagedDir Condition="'$(QudManagedDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Caves of Qud\CoQ_Data\Managed</QudManagedDir>
   </PropertyGroup>
 
   <ItemGroup>
